@@ -10,9 +10,9 @@ CodeIgniter 4, con dos roles de usuario (Administrador y Cliente).
 
 ## Instalación
 
-1. **Copiar la carpeta del proyecto** (esta misma, `topicosCode-ejercicio1`,
+1. **Copiar la carpeta del proyecto** (esta misma, `AppAlquilerVehiculo`,
    o como la renombres) dentro de `C:\xampp\htdocs\`. Por ejemplo:
-   `C:\xampp\htdocs\mycar\`.
+   `C:\xampp\htdocs\AppAlquilerVehiculo\`.
 
 2. **Importar la base de datos**: abrí phpMyAdmin
    (`http://localhost/phpmyadmin`), creá una pestaña **Importar** y
@@ -27,12 +27,12 @@ CodeIgniter 4, con dos roles de usuario (Administrador y Cliente).
    app.baseURL = 'http://localhost:8080/'
    ```
 
-   Si copiaste el proyecto con otro nombre de carpeta (no `mycar`), cambiá
+   Si copiaste el proyecto con otro nombre de carpeta (por ejemplo `AppAlquilerVehiculo`), cambiá
    esa línea para que coincida. Por ejemplo, si la carpeta se llama
-   `topicosCode-ejercicio1`, debería quedar:
+   `AppAlquilerVehiculo`, debería quedar:
 
    ```
-   app.baseURL = 'http://localhost/topicosCode-ejercicio1/public/'
+   app.baseURL = 'http://localhost/AppAlquilerVehiculo/public/'
    ```
 
 4. **Verificar los datos de conexión a la base** (también en `.env`,
