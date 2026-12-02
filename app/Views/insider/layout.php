@@ -2,6 +2,8 @@
 /** @var string|null $pageTitle */
 $rol     = session('rol');
 $current = uri_string();
+$usuario = (string) (session('usuario_nombre') ?? 'U');
+$inicial = strtoupper(substr($usuario, 0, 1));
 
 $navActive = static function (string $path) use ($current): string {
     if ($path === 'home') {
@@ -33,39 +35,39 @@ $navActive = static function (string $path) use ($current): string {
 
         <nav>
             <a href="<?= site_url('home') ?>" class="<?= $navActive('home') ?>">
-                <?= mc_icon('dashboard') ?> Menú principal
+                <?= mc_icon('dashboard') ?> <?= $rol === 'admin' ? 'Dashboard' : 'Menú principal' ?>
             </a>
 
             <?php if ($rol === 'admin'): ?>
-                <div class="section-label">Mostrar</div>
+                <div class="section-label">Operación y Consultas</div>
                 <a href="<?= site_url('vehiculos') ?>" class="<?= $navActive('vehiculos') ?>">
                     <?= mc_icon('car') ?> Vehículos disponibles
+                </a>
+                <a href="<?= site_url('admin/reservas') ?>" class="<?= $navActive('admin/reservas') ?>">
+                    <?= mc_icon('inbox') ?> Reservas pendientes
                 </a>
                 <a href="<?= site_url('admin/alquileres') ?>" class="<?= $navActive('admin/alquileres') ?>">
                     <?= mc_icon('key') ?> Alquileres vigentes
                 </a>
                 <a href="<?= site_url('admin/alquileres/historial') ?>" class="<?= $navActive('admin/alquileres/historial') ?>">
-                    <?= mc_icon('list') ?> Historial de alquileres
+                    <?= mc_icon('list') ?> Historial completo
                 </a>
                 <a href="<?= site_url('admin/alquileres/por-vehiculo') ?>" class="<?= $navActive('admin/alquileres/por-vehiculo') ?>">
-                    <?= mc_icon('search') ?> Alquileres por vehículo
+                    <?= mc_icon('search') ?> Por vehículo
                 </a>
                 <a href="<?= site_url('admin/alquileres/por-cliente') ?>" class="<?= $navActive('admin/alquileres/por-cliente') ?>">
-                    <?= mc_icon('search') ?> Alquileres por cliente
+                    <?= mc_icon('search') ?> Por cliente
                 </a>
 
-                <div class="section-label">Altas / ABM</div>
+                <div class="section-label">Administración</div>
                 <a href="<?= site_url('admin/vehiculos') ?>" class="<?= $navActive('admin/vehiculos') ?>">
                     <?= mc_icon('car') ?> Vehículos (ABM)
                 </a>
                 <a href="<?= site_url('admin/clientes') ?>" class="<?= $navActive('admin/clientes') ?>">
                     <?= mc_icon('users') ?> Clientes (ABM)
                 </a>
-                <a href="<?= site_url('admin/reservas') ?>" class="<?= $navActive('admin/reservas') ?>">
-                    <?= mc_icon('inbox') ?> Reservas pendientes
-                </a>
             <?php else: ?>
-                <div class="section-label">Cliente</div>
+                <div class="section-label">Explorar</div>
                 <a href="<?= site_url('vehiculos') ?>" class="<?= $navActive('vehiculos') ?>">
                     <?= mc_icon('car') ?> Vehículos disponibles
                 </a>
@@ -76,18 +78,16 @@ $navActive = static function (string $path) use ($current): string {
         </nav>
 
         <div class="sidebar-footer">
-            <a href="<?= site_url('logout') ?>" data-confirm="¿Cerrar la sesión actual?">
+            <a href="<?= site_url('logout') ?>">
                 <?= mc_icon('logout') ?> Cerrar sesión
             </a>
         </div>
     </aside>
 
     <div class="main">
-        <!-- Overlay oscuro para cerrar el sidebar en mobile -->
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
         <header class="topbar">
-            <!-- Botón hamburgesa: solo visible en mobile -->
             <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
                 <span></span>
                 <span></span>
@@ -95,23 +95,27 @@ $navActive = static function (string $path) use ($current): string {
             </button>
 
             <div class="page-title"><?= isset($pageTitle) ? esc($pageTitle) : 'MyCar' ?></div>
+
             <div class="user-box">
-                <span><strong><?= esc(session('usuario_nombre')) ?></strong></span>
-                <span class="badge"><?= $rol === 'admin' ? 'Administrador' : 'Cliente' ?></span>
+                <span class="user-avatar"><?= esc($inicial) ?></span>
+                <span><strong><?= esc($usuario) ?></strong></span>
+                <span class="badge <?= $rol === 'admin' ? 'badge-info' : 'badge-ok' ?>">
+                    <?= $rol === 'admin' ? 'Admin' : 'Cliente' ?>
+                </span>
             </div>
         </header>
 
         <main class="content">
             <?php if (session('success')): ?>
-                <div class="alert alert-success"><?= esc(session('success')) ?></div>
+                <div class="alert alert-success" title="Clic para cerrar"><?= esc(session('success')) ?></div>
             <?php endif; ?>
 
             <?php if (session('error')): ?>
-                <div class="alert alert-error"><?= esc(session('error')) ?></div>
+                <div class="alert alert-error" title="Clic para cerrar"><?= esc(session('error')) ?></div>
             <?php endif; ?>
 
             <?php if (session('errors')): ?>
-                <div class="alert alert-error">
+                <div class="alert alert-error" title="Clic para cerrar">
                     <?php foreach (session('errors') as $err): ?>
                         <div><?= esc($err) ?></div>
                     <?php endforeach; ?>

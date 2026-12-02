@@ -3,7 +3,10 @@
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1>Historial de alquileres</h1>
+    <div>
+        <h1>Historial de alquileres</h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Registro completo de alquileres vigentes y finalizados.</p>
+    </div>
 </div>
 
 <?php if (empty($alquileres)): ?>
@@ -24,11 +27,11 @@
             <tbody>
             <?php foreach ($alquileres as $a): ?>
                 <tr>
-                    <td><?= esc($a['marca']) ?> <?= esc($a['modelo']) ?> (<?= esc($a['anio']) ?>)</td>
+                    <td><strong><?= esc($a['marca']) ?> <?= esc($a['modelo']) ?></strong> <span class="text-faint">(<?= esc($a['anio']) ?>)</span></td>
                     <td><?= esc($a['nombre']) ?> <?= esc($a['apellido']) ?></td>
-                    <td class="nowrap"><?= esc($a['fecha_desde']) ?></td>
-                    <td class="nowrap"><?= esc($a['fecha_hasta']) ?></td>
-                    <td class="nowrap"><?= $a['fecha_devolucion'] ? esc($a['fecha_devolucion']) : '—' ?></td>
+                    <td class="nowrap tabular"><?= esc($a['fecha_desde']) ?></td>
+                    <td class="nowrap tabular"><?= esc($a['fecha_hasta']) ?></td>
+                    <td class="nowrap tabular"><?= $a['fecha_devolucion'] ? esc($a['fecha_devolucion']) : '—' ?></td>
                     <td>
                         <?php if ($a['devuelto']): ?>
                             <span class="badge">Devuelto</span>

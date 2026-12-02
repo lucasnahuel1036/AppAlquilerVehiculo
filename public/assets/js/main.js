@@ -1,4 +1,4 @@
-// MyCar - interacciones minimas de la interfaz
+// MyCar - Interacciones de la interfaz
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -24,21 +24,18 @@ document.addEventListener('DOMContentLoaded', function () {
       sidebar.classList.contains('open') ? cerrarSidebar() : abrirSidebar();
     });
 
-    // Cerrar al hacer clic en el overlay
     overlay.addEventListener('click', cerrarSidebar);
 
-    // Cerrar si el usuario navega a otro link del sidebar (en mobile)
     sidebar.querySelectorAll('nav a').forEach(function (link) {
       link.addEventListener('click', cerrarSidebar);
     });
 
-    // Cerrar con la tecla Escape
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') cerrarSidebar();
     });
   }
 
-  // ── Confirmacion para acciones destructivas ───────────────────────────────
+  // ── Confirmación para acciones destructivas ───────────────────────────────
   document.querySelectorAll('[data-confirm]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       var msg = form.getAttribute('data-confirm') || '¿Confirma la operación?';
@@ -48,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // ── Fecha minima de hoy en inputs de tipo date ────────────────────────────
+  // ── Fecha mínima de hoy en inputs de tipo date ────────────────────────────
   var today = new Date().toISOString().split('T')[0];
   document.querySelectorAll('input[type="date"][data-min-today]').forEach(function (input) {
     input.setAttribute('min', today);
@@ -60,5 +57,49 @@ document.addEventListener('DOMContentLoaded', function () {
       alertBox.style.display = 'none';
     });
   });
+
+  // ── Filtro instantáneo de vehículos en catálogo ───────────────────────────
+  var vehicleSearch = document.getElementById('vehicleSearch');
+  if (vehicleSearch) {
+    var cards = document.querySelectorAll('[data-vehicle-search]');
+    var emptySearch = document.getElementById('vehicleSearchEmpty');
+
+    vehicleSearch.addEventListener('input', function () {
+      var q = vehicleSearch.value.trim().toLowerCase();
+      var visibles = 0;
+
+      cards.forEach(function (card) {
+        var text = (card.getAttribute('data-vehicle-search') || '').toLowerCase();
+        var match = text.indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visibles++;
+      });
+
+      if (emptySearch) {
+        emptySearch.style.display = visibles === 0 ? 'block' : 'none';
+      }
+    });
+  }
+
+  // ── Calculadora en vivo de total estimado en reserva ──────────────────────
+  var diasInput   = document.getElementById('cantidad_dias');
+  var totalOutput = document.getElementById('reservaTotalEstimado');
+  if (diasInput && totalOutput) {
+    var precioDia = parseFloat(totalOutput.getAttribute('data-precio-dia') || '0');
+
+    function actualizarTotal() {
+      var dias = parseInt(diasInput.value, 10);
+      if (isNaN(dias) || dias < 1) dias = 1;
+      if (dias > 60) dias = 60;
+      var total = precioDia * dias;
+      totalOutput.textContent = '$' + total.toLocaleString('es-AR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    diasInput.addEventListener('input', actualizarTotal);
+    actualizarTotal();
+  }
 
 });

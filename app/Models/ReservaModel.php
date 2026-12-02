@@ -62,4 +62,28 @@ class ReservaModel extends Model
             ->where('reservas.id', $id)
             ->first();
     }
+
+    public function tienePendienteClienteVehiculo(int $clienteId, int $vehiculoId): bool
+    {
+        return $this->where('cliente_id', $clienteId)
+            ->where('vehiculo_id', $vehiculoId)
+            ->where('estado', 'pendiente')
+            ->countAllResults() > 0;
+    }
+
+    public function conteoPorEstado(): array
+    {
+        $rows = $this->select('estado, COUNT(*) AS total')
+            ->groupBy('estado')
+            ->findAll();
+
+        $conteo = ['pendiente' => 0, 'aprobada' => 0, 'rechazada' => 0];
+        foreach ($rows as $row) {
+            if (isset($conteo[$row['estado']])) {
+                $conteo[$row['estado']] = (int) $row['total'];
+            }
+        }
+
+        return $conteo;
+    }
 }

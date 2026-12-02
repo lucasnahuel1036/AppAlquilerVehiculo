@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\AlquilerModel;
 use App\Models\VehiculoModel;
 
 class Vehiculos extends BaseController
@@ -94,6 +95,10 @@ class Vehiculos extends BaseController
             return redirect()->to('/admin/vehiculos')->with('error', 'El vehículo solicitado no existe.');
         }
 
+        if ((new AlquilerModel())->tieneActivoPorVehiculo($id)) {
+            return redirect()->to('/admin/vehiculos')->with('error', 'No se puede dar de baja un vehículo con un alquiler vigente. Registre primero su devolución.');
+        }
+
         $vehiculoModel->update($id, ['estado' => 0, 'disponible' => 0]);
 
         return redirect()->to('/admin/vehiculos')->with('success', 'Vehículo dado de baja correctamente.');
@@ -108,6 +113,10 @@ class Vehiculos extends BaseController
 
         if (! $vehiculoModel->find($id)) {
             return redirect()->to('/admin/vehiculos')->with('error', 'El vehículo solicitado no existe.');
+        }
+
+        if ((new AlquilerModel())->tieneActivoPorVehiculo($id)) {
+            return redirect()->to('/admin/vehiculos')->with('error', 'No se puede dar de baja un vehículo con un alquiler vigente. Registre primero su devolución.');
         }
 
         $vehiculoModel->update($id, ['estado' => 1, 'disponible' => 1]);
@@ -127,7 +136,7 @@ class Vehiculos extends BaseController
             'motor'       => 'required|min_length[2]|max_length[50]',
             'kilometraje' => 'required|numeric|greater_than_equal_to[0]',
             'precio_dia'  => 'required|numeric|greater_than[0]',
-            'imagen' => 'required|max_length[255]',
+            'imagen'      => 'required|max_length[255]|regex_match[/^[a-zA-Z0-9._-]+$/]',
         ];
     }
 
@@ -160,7 +169,8 @@ class Vehiculos extends BaseController
                 'greater_than' => 'El precio debe ser mayor a 0.',
             ],
             'imagen' => [
-                 'required' => 'Ingrese el nombre de la imagen.',
+                'required'    => 'Ingrese el nombre de la imagen.',
+                'regex_match' => 'El nombre de la imagen solo puede contener letras, números, puntos, guiones y guiones bajos.',
             ],
         ];
     }
@@ -175,7 +185,7 @@ class Vehiculos extends BaseController
             'motor'       => trim((string) $this->request->getPost('motor')),
             'kilometraje' => (float) $this->request->getPost('kilometraje'),
             'precio_dia'  => (float) $this->request->getPost('precio_dia'),
-            'imagen' => trim((string) $this->request->getPost('imagen')),
+            'imagen'      => basename(trim((string) $this->request->getPost('imagen'))),
         ];
     }
 }

@@ -27,6 +27,7 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
 $routes->group('', ['filter' => 'cliente'], static function (RouteCollection $routes) {
     $routes->get('vehiculos/reservar/(:num)', 'Reservas::nueva/$1');
     $routes->post('reservas', 'Reservas::crear');
+    $routes->post('reservas/cancelar/(:num)', 'Reservas::cancelar/$1');
     $routes->get('mis-reservas', 'Reservas::misReservas');
 });
 

@@ -69,7 +69,13 @@ class Reservas extends BaseController
             return redirect()->to('/vehiculos')->with('error', 'Ese vehículo ya no está disponible.');
         }
 
-        (new ReservaModel())->insert([
+        $reservaModel = new ReservaModel();
+
+        if ($reservaModel->tienePendienteClienteVehiculo((int) $clienteId, $vehiculoId)) {
+            return redirect()->to('/mis-reservas')->with('error', 'Ya tenés una reserva pendiente para ese vehículo.');
+        }
+
+        $reservaModel->insert([
             'cliente_id'    => $clienteId,
             'vehiculo_id'   => $vehiculoId,
             'fecha_desde'   => $fechaDesde,
@@ -136,6 +142,18 @@ class Reservas extends BaseController
         $db = db_connect();
         $db->transStart();
 
+        $vehiculoActualizado = $vehiculoModel
+            ->where('id', $reserva['vehiculo_id'])
+            ->where('disponible', 1)
+            ->where('estado', 1)
+            ->set(['disponible' => 0])
+            ->update();
+
+        if (! $vehiculoActualizado || $db->affectedRows() === 0) {
+            $db->transRollback();
+            return redirect()->to('/admin/reservas')->with('error', 'El vehículo de esta reserva ya no está disponible. Puede rechazarla.');
+        }
+
         $fechaHasta = date('Y-m-d', strtotime($reserva['fecha_desde'] . " +{$reserva['cantidad_dias']} days"));
 
         $alquilerModel->insert([
@@ -148,7 +166,15 @@ class Reservas extends BaseController
         ]);
 
         $reservaModel->update($id, ['estado' => 'aprobada']);
-        $vehiculoModel->update($reserva['vehiculo_id'], ['disponible' => 0]);
+
+        // Rechazar automáticamente otras reservas pendientes para el mismo vehículo
+        $reservaModel
+            ->where('vehiculo_id', $reserva['vehiculo_id'])
+            ->where('id !=', $id)
+            ->where('estado', 'pendiente')
+            ->set(['estado' => 'rechazada'])
+            ->update();
+        $conflictosRechazados = $db->affectedRows();
 
         $db->transComplete();
 
@@ -156,7 +182,12 @@ class Reservas extends BaseController
             return redirect()->to('/admin/reservas')->with('error', 'Ocurrió un error al registrar el alquiler.');
         }
 
-        return redirect()->to('/admin/reservas')->with('success', 'Reserva aprobada y registrada como alquiler.');
+        $msg = 'Reserva aprobada y registrada como alquiler.';
+        if ($conflictosRechazados > 0) {
+            $msg .= " Se rechazaron automáticamente {$conflictosRechazados} reserva(s) pendiente(s) en conflicto para el mismo vehículo.";
+        }
+
+        return redirect()->to('/admin/reservas')->with('success', $msg);
     }
 
     public function rechazar(int $id)
@@ -171,5 +202,23 @@ class Reservas extends BaseController
         $reservaModel->update($id, ['estado' => 'rechazada']);
 
         return redirect()->to('/admin/reservas')->with('success', 'Reserva rechazada.');
+    }
+
+    /**
+     * Permite al cliente cancelar su propia reserva mientras esté pendiente.
+     */
+    public function cancelar(int $id)
+    {
+        $clienteId    = (int) $this->session->get('cliente_id');
+        $reservaModel = new ReservaModel();
+        $reserva      = $reservaModel->find($id);
+
+        if (! $reserva || (int) $reserva['cliente_id'] !== $clienteId || $reserva['estado'] !== 'pendiente') {
+            return redirect()->to('/mis-reservas')->with('error', 'No se puede cancelar esta reserva.');
+        }
+
+        $reservaModel->update($id, ['estado' => 'rechazada']);
+
+        return redirect()->to('/mis-reservas')->with('success', 'Reserva cancelada correctamente.');
     }
 }

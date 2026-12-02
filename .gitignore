@@ -1,0 +1,27 @@
+# Environment
+.env
+
+# Composer dependencies
+/vendor/
+
+# CodeIgniter writable directories
+/writable/cache/*
+/writable/debugbar/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/*
+!/writable/cache/index.html
+!/writable/debugbar/.gitkeep
+!/writable/logs/index.html
+!/writable/session/index.html
+!/writable/uploads/index.html
+
+# Testing & build artifacts
+/build/
+.phpunit.result.cache
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

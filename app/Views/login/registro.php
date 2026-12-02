@@ -16,7 +16,7 @@
         </div>
 
         <h1>Crear cuenta de cliente</h1>
-        <p class="subtitle">Registrate para poder reservar vehículos</p>
+        <p class="subtitle">Registrate para explorar la flota y reservar vehículos</p>
 
         <?php if (session('error')): ?>
             <div class="alert alert-error"><?= esc(session('error')) ?></div>
@@ -29,25 +29,25 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label for="usuario">Nombre de usuario</label>
-                    <input type="text" id="usuario" name="usuario" value="<?= old('usuario') ?>">
+                    <input type="text" id="usuario" name="usuario" value="<?= old('usuario') ?>" placeholder="Alfanumérico, mín. 4">
                     <?php if (isset($errors['usuario'])): ?><div class="field-error"><?= esc($errors['usuario']) ?></div><?php endif; ?>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" value="<?= old('email') ?>">
+                    <input type="email" id="email" name="email" value="<?= old('email') ?>" placeholder="correo@ejemplo.com">
                     <?php if (isset($errors['email'])): ?><div class="field-error"><?= esc($errors['email']) ?></div><?php endif; ?>
                 </div>
 
                 <div class="form-group">
                     <label for="contra">Contraseña</label>
-                    <input type="password" id="contra" name="contra">
+                    <input type="password" id="contra" name="contra" placeholder="Mínimo 6 caracteres">
                     <?php if (isset($errors['contra'])): ?><div class="field-error"><?= esc($errors['contra']) ?></div><?php endif; ?>
                 </div>
 
                 <div class="form-group">
                     <label for="contra_confirm">Confirmar contraseña</label>
-                    <input type="password" id="contra_confirm" name="contra_confirm">
+                    <input type="password" id="contra_confirm" name="contra_confirm" placeholder="Repetí tu contraseña">
                     <?php if (isset($errors['contra_confirm'])): ?><div class="field-error"><?= esc($errors['contra_confirm']) ?></div><?php endif; ?>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:.5rem;">Crear cuenta</button>
         </form>
 
         <div class="auth-footer">

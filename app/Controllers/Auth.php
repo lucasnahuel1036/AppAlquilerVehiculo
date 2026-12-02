@@ -30,6 +30,13 @@ class Auth extends BaseController
 
     public function autenticar()
     {
+        $throttler = \Config\Services::throttler();
+        $ipKey     = 'login_' . md5($this->request->getIPAddress());
+
+        if ($throttler->check($ipKey, 5, MINUTE) === false) {
+            return redirect()->back()->withInput()->with('error', 'Demasiados intentos de inicio de sesión. Espere un minuto e intente nuevamente.');
+        }
+
         $rules = [
             'login'  => 'required|min_length[3]',
             'contra' => 'required',
@@ -70,6 +77,7 @@ class Auth extends BaseController
             }
         }
 
+        $this->session->regenerate(true);
         $this->session->set($datosSesion);
 
         return redirect()->to('/home')->with('success', 'Bienvenido/a, ' . $usuario['usuario'] . '.');
@@ -86,10 +94,17 @@ class Auth extends BaseController
 
     public function registrar()
     {
+        $throttler = \Config\Services::throttler();
+        $ipKey     = 'register_' . md5($this->request->getIPAddress());
+
+        if ($throttler->check($ipKey, 5, HOUR) === false) {
+            return redirect()->back()->withInput()->with('error', 'Demasiados intentos de registro. Intente más tarde.');
+        }
+
         $rules = [
             'usuario'        => 'required|min_length[4]|max_length[50]|alpha_numeric|is_unique[usuarios.usuario]',
             'email'          => 'required|valid_email|max_length[100]|is_unique[usuarios.email]',
-            'contra'         => 'required|min_length[6]',
+            'contra'         => 'required|min_length[6]|max_length[72]',
             'contra_confirm' => 'required|matches[contra]',
             'nombre'         => 'required|min_length[2]|max_length[50]',
             'apellido'       => 'required|min_length[2]|max_length[50]',

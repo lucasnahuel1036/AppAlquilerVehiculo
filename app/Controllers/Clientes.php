@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\AlquilerModel;
 use App\Models\ClienteModel;
 use App\Models\UsuarioModel;
 
@@ -22,6 +23,10 @@ class Clientes extends BaseController
             return redirect()->to('/admin/clientes')->with('error', 'El cliente solicitado no existe.');
         }
 
+        if ((new AlquilerModel())->tieneActivoPorCliente($id)) {
+            return redirect()->to('/admin/clientes')->with('error', 'No se puede dar de baja un cliente con alquileres vigentes.');
+        }
+
         return view('clientes/form', ['cliente' => $cliente]);
     }
 
@@ -32,6 +37,10 @@ class Clientes extends BaseController
 
         if (! $cliente) {
             return redirect()->to('/admin/clientes')->with('error', 'El cliente solicitado no existe.');
+        }
+
+        if ((new AlquilerModel())->tieneActivoPorCliente($id)) {
+            return redirect()->to('/admin/clientes')->with('error', 'No se puede dar de baja un cliente con alquileres vigentes.');
         }
 
         $rules = [
@@ -75,6 +84,10 @@ class Clientes extends BaseController
             return redirect()->to('/admin/clientes')->with('error', 'El cliente solicitado no existe.');
         }
 
+        if ((new AlquilerModel())->tieneActivoPorCliente($id)) {
+            return redirect()->to('/admin/clientes')->with('error', 'No se puede dar de baja un cliente con alquileres vigentes.');
+        }
+
         $clienteModel->update($id, ['estado' => 0]);
         (new UsuarioModel())->update($cliente['usuario_id'], ['estado' => 0]);
 
@@ -88,6 +101,10 @@ class Clientes extends BaseController
 
         if (! $cliente) {
             return redirect()->to('/admin/clientes')->with('error', 'El cliente solicitado no existe.');
+        }
+
+        if ((new AlquilerModel())->tieneActivoPorCliente($id)) {
+            return redirect()->to('/admin/clientes')->with('error', 'No se puede dar de baja un cliente con alquileres vigentes.');
         }
 
         $clienteModel->update($id, ['estado' => 1]);

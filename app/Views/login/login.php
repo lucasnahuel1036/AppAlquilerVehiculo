@@ -14,8 +14,8 @@
             <span class="name">MyCar</span>
         </div>
 
-        <h1>Iniciar sesión</h1>
-        <p class="subtitle">Sistema de alquiler de vehículos</p>
+        <h1>Bienvenido nuevamente</h1>
+        <p class="subtitle">Ingresá tus credenciales para continuar</p>
 
         <?php if (session('success')): ?>
             <div class="alert alert-success"><?= esc(session('success')) ?></div>
@@ -38,12 +38,12 @@
 
             <div class="form-group">
                 <label for="login">Usuario o email</label>
-                <input type="text" id="login" name="login" value="<?= old('login') ?>" autofocus>
+                <input type="text" id="login" name="login" value="<?= old('login') ?>" placeholder="Ej: admin o jperez" autofocus>
             </div>
 
             <div class="form-group">
                 <label for="contra">Contraseña</label>
-                <input type="password" id="contra" name="contra">
+                <input type="password" id="contra" name="contra" placeholder="••••••••">
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">Ingresar</button>

@@ -3,10 +3,11 @@
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1>Reservas pendientes</h1>
+    <div>
+        <h1>Reservas pendientes</h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Aprobá una reserva para registrarla como alquiler; las demás reservas pendientes de ese vehículo se rechazarán automáticamente.</p>
+    </div>
 </div>
-
-<p class="text-muted">Aprobá una reserva para registrarla como alquiler, o rechazala si el vehículo ya no está disponible.</p>
 
 <?php if (empty($reservas)): ?>
     <div class="card empty-state">No hay reservas pendientes en este momento.</div>
@@ -21,18 +22,21 @@
                 <th>Fecha desde</th>
                 <th>Días</th>
                 <th>Precio/día</th>
+                <th>Total est.</th>
                 <th class="text-right">Acciones</th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($reservas as $r): ?>
+                <?php $total = (float) $r['precio_dia'] * (int) $r['cantidad_dias']; ?>
                 <tr>
-                    <td><?= esc($r['nombre']) ?> <?= esc($r['apellido']) ?></td>
-                    <td><?= esc($r['email']) ?></td>
-                    <td><?= esc($r['marca']) ?> <?= esc($r['modelo']) ?></td>
-                    <td class="nowrap"><?= esc($r['fecha_desde']) ?></td>
-                    <td><?= esc($r['cantidad_dias']) ?></td>
-                    <td>$<?= number_format((float) $r['precio_dia'], 2, ',', '.') ?></td>
+                    <td><strong><?= esc($r['nombre']) ?> <?= esc($r['apellido']) ?></strong></td>
+                    <td class="text-muted"><?= esc($r['email']) ?></td>
+                    <td><strong><?= esc($r['marca']) ?> <?= esc($r['modelo']) ?></strong></td>
+                    <td class="nowrap tabular"><?= esc($r['fecha_desde']) ?></td>
+                    <td class="tabular"><?= esc($r['cantidad_dias']) ?></td>
+                    <td class="tabular">$<?= number_format((float) $r['precio_dia'], 2, ',', '.') ?></td>
+                    <td class="tabular"><strong>$<?= number_format($total, 2, ',', '.') ?></strong></td>
                     <td class="text-right">
                         <div class="actions-row" style="justify-content:flex-end;">
                             <form method="post" action="<?= site_url('admin/reservas/aprobar/' . $r['id']) ?>" data-confirm="¿Aprobar esta reserva y registrarla como alquiler?">

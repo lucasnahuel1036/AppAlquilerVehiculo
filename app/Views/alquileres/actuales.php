@@ -1,12 +1,16 @@
-<?php $pageTitle = 'Alquileres vigentes'; ?>
+<?php
+$pageTitle = 'Alquileres vigentes';
+$hoy       = date('Y-m-d');
+?>
 <?= $this->extend('insider/layout') ?>
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1>Alquileres vigentes</h1>
+    <div>
+        <h1>Alquileres vigentes</h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Vehículos actualmente alquilados. Registrá la devolución cuando el vehículo sea entregado.</p>
+    </div>
 </div>
-
-<p class="text-muted">Vehículos actualmente alquilados, con los datos del cliente que los alquiló. Registrá la devolución cuando el vehículo sea entregado.</p>
 
 <?php if (empty($alquileres)): ?>
     <div class="card empty-state">No hay alquileres vigentes en este momento.</div>
@@ -18,21 +22,33 @@
                 <th>Vehículo</th>
                 <th>Cliente</th>
                 <th>Teléfono</th>
-                <th>Email</th>
                 <th>Desde</th>
                 <th>Hasta</th>
+                <th>Estado</th>
                 <th class="text-right">Acciones</th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($alquileres as $a): ?>
+                <?php $vencido = $a['fecha_hasta'] < $hoy; ?>
                 <tr>
-                    <td><?= esc($a['marca']) ?> <?= esc($a['modelo']) ?> (<?= esc($a['anio']) ?>)</td>
-                    <td><?= esc($a['nombre']) ?> <?= esc($a['apellido']) ?></td>
-                    <td><?= esc($a['telefono']) ?></td>
-                    <td><?= esc($a['email']) ?></td>
-                    <td class="nowrap"><?= esc($a['fecha_desde']) ?></td>
-                    <td class="nowrap"><?= esc($a['fecha_hasta']) ?></td>
+                    <td><strong><?= esc($a['marca']) ?> <?= esc($a['modelo']) ?></strong> <span class="text-faint">(<?= esc($a['anio']) ?>)</span></td>
+                    <td>
+                        <strong><?= esc($a['nombre']) ?> <?= esc($a['apellido']) ?></strong><br>
+                        <small class="text-muted"><?= esc($a['email']) ?></small>
+                    </td>
+                    <td class="nowrap"><?= esc($a['telefono']) ?></td>
+                    <td class="nowrap tabular"><?= esc($a['fecha_desde']) ?></td>
+                    <td class="nowrap tabular"><?= esc($a['fecha_hasta']) ?></td>
+                    <td>
+                        <?php if ($vencido): ?>
+                            <span class="badge badge-bad">Vencido</span>
+                        <?php elseif ($a['fecha_hasta'] === $hoy): ?>
+                            <span class="badge badge-warn">Vence hoy</span>
+                        <?php else: ?>
+                            <span class="badge badge-ok">En curso</span>
+                        <?php endif; ?>
+                    </td>
                     <td class="text-right">
                         <form method="post" action="<?= site_url('admin/alquileres/devolver/' . $a['id']) ?>" data-confirm="¿Registrar la devolución de este vehículo?">
                             <?= csrf_field() ?>

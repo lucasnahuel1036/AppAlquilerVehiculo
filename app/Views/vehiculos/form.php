@@ -13,7 +13,10 @@ $val = static function (string $key, $fallback = '') {
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1><?= esc($pageTitle) ?></h1>
+    <div>
+        <h1><?= esc($pageTitle) ?></h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Completá las especificaciones técnicas y tarifa diaria.</p>
+    </div>
     <a href="<?= site_url('admin/vehiculos') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
 </div>
 
@@ -63,18 +66,17 @@ $val = static function (string $key, $fallback = '') {
                 <input type="number" step="0.01" id="precio_dia" name="precio_dia" value="<?= $val('precio_dia', $vehiculo['precio_dia'] ?? '') ?>" min="0.01">
                 <?php if (isset($errors['precio_dia'])): ?><div class="field-error"><?= esc($errors['precio_dia']) ?></div><?php endif; ?>
             </div>
-            <div class="form-group">
-    <label for="imagen">Imagen</label>
-    <input type="text"
-           id="imagen"
-           name="imagen"
-           value="<?= $val('imagen', $vehiculo['imagen'] ?? '') ?>"
-           placeholder="Ej: corolla.jpg">
 
-    <?php if (isset($errors['imagen'])): ?>
-        <div class="field-error"><?= esc($errors['imagen']) ?></div>
-    <?php endif; ?>
-</div>
+            <div class="form-group">
+                <label for="imagen">Archivo de imagen</label>
+                <input type="text"
+                       id="imagen"
+                       name="imagen"
+                       value="<?= $val('imagen', $vehiculo['imagen'] ?? '') ?>"
+                       placeholder="Ej: corolla.jpg">
+                <span class="hint">Nombre del archivo dentro de public/assets/img/vehiculos/</span>
+                <?php if (isset($errors['imagen'])): ?><div class="field-error"><?= esc($errors['imagen']) ?></div><?php endif; ?>
+            </div>
         </div>
 
         <div class="form-actions">
