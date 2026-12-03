@@ -10,6 +10,7 @@ $hoy       = date('Y-m-d');
         <h1>Alquileres vigentes</h1>
         <p class="text-muted" style="margin:.2rem 0 0 0;">Vehículos actualmente alquilados. Registrá la devolución cuando el vehículo sea entregado.</p>
     </div>
+    <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
 </div>
 
 <?php if (empty($alquileres)): ?>

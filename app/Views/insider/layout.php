@@ -76,12 +76,6 @@ $navActive = static function (string $path) use ($current): string {
                 </a>
             <?php endif; ?>
         </nav>
-
-        <div class="sidebar-footer">
-            <a href="<?= site_url('logout') ?>">
-                <?= mc_icon('logout') ?> Cerrar sesión
-            </a>
-        </div>
     </aside>
 
     <div class="main">
@@ -98,10 +92,13 @@ $navActive = static function (string $path) use ($current): string {
 
             <div class="user-box">
                 <span class="user-avatar"><?= esc($inicial) ?></span>
-                <span><strong><?= esc($usuario) ?></strong></span>
+                <span class="user-name"><strong><?= esc($usuario) ?></strong></span>
                 <span class="badge <?= $rol === 'admin' ? 'badge-info' : 'badge-ok' ?>">
                     <?= $rol === 'admin' ? 'Admin' : 'Cliente' ?>
                 </span>
+                <a href="<?= site_url('logout') ?>" class="btn-logout" title="Cerrar sesión">
+                    <?= mc_icon('logout') ?> <span>Salir</span>
+                </a>
             </div>
         </header>
 

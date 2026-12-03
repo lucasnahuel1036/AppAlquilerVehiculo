@@ -7,9 +7,12 @@
         <h1>Vehículos</h1>
         <p class="text-muted" style="margin:.2rem 0 0 0;">Administración completa de la flota.</p>
     </div>
-    <a href="<?= site_url('admin/vehiculos/nuevo') ?>" class="btn btn-primary">
-        <?= mc_icon('plus') ?> Registrar vehículo
-    </a>
+    <div class="actions-row">
+        <a href="<?= site_url('admin/vehiculos/nuevo') ?>" class="btn btn-primary">
+            <?= mc_icon('plus') ?> Registrar vehículo
+        </a>
+        <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
+    </div>
 </div>
 
 <?php if (empty($vehiculos)): ?>

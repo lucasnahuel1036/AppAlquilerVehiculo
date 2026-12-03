@@ -140,6 +140,7 @@ class AlquilerModel extends Model
         $topClientes = $db->table('alquileres a')
             ->select('c.id, c.nombre, c.apellido, COUNT(a.id) AS cantidad, COALESCE(SUM(GREATEST(DATEDIFF(a.fecha_hasta, a.fecha_desde), 1) * v.precio_dia), 0) AS gasto_total', false)
             ->join('clientes c', 'c.id = a.cliente_id')
+            ->join('vehiculos v', 'v.id = a.vehiculo_id')
             ->groupBy('c.id, c.nombre, c.apellido')
             ->orderBy('cantidad', 'DESC')
             ->orderBy('gasto_total', 'DESC')

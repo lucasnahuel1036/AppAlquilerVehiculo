@@ -1,104 +1,90 @@
 # MyCar — Sistema de alquiler de vehículos
 
-Trabajo práctico Nº 2 — Frameworks (TAPW-TATW). Aplicación MVC desarrollada con
-CodeIgniter 4, con dos roles de usuario (Administrador y Cliente).
+Trabajo práctico Nº 2 — Frameworks (TAPW-TATW). Aplicación MVC desarrollada con **CodeIgniter 4**, con dos roles de usuario (Administrador y Cliente), dashboard de métricas e interfaz responsive mobile-first.
 
 ## Requisitos
 
-- XAMPP (Apache + MySQL/MariaDB + PHP 8.2 o superior, con las extensiones
-  `mysqli`, `mbstring` e `intl` — todas vienen activadas por defecto en XAMPP).
+- **WAMP** o **XAMPP** (Apache con `rewrite_module` habilitado + MySQL/MariaDB + PHP 8.2 o superior, con las extensiones `mysqli`, `mbstring` e `intl`).
+- **Composer** (si clonás el repositorio desde GitHub, para instalar `vendor/`).
 
 ## Instalación
 
-1. **Copiar la carpeta del proyecto** (esta misma, `AppAlquilerVehiculo`,
-   o como la renombres) dentro de `C:\xampp\htdocs\`. Por ejemplo:
-   `C:\xampp\htdocs\AppAlquilerVehiculo\`.
+1. **Ubicar la carpeta del proyecto** (`AppAlquilerVehiculo`) dentro del directorio público de tu servidor local:
+   - **WAMP**: `C:\wamp64\www\AppAlquilerVehiculo\`
+   - **XAMPP**: `C:\xampp\htdocs\AppAlquilerVehiculo\`
 
-2. **Importar la base de datos**: abrí phpMyAdmin
-   (`http://localhost/phpmyadmin`), creá una pestaña **Importar** y
-   seleccioná el archivo `database/BD-topicos2.sql`. Esto crea la base
-   `mycar_db` con sus tablas y datos de ejemplo (no es necesario crear la
-   base manualmente, el script la crea por su cuenta).
-
-3. **Verificar la URL base**: abrí el archivo `.env` en la raíz del
-   proyecto y revisá la línea:
-
-   ```
-   app.baseURL = 'http://localhost:8080/'
+2. **Instalar dependencias** (solo si clonaste el repo sin `vendor/`):
+   ```powershell
+   composer install
    ```
 
-   Si copiaste el proyecto con otro nombre de carpeta (por ejemplo `AppAlquilerVehiculo`), cambiá
-   esa línea para que coincida. Por ejemplo, si la carpeta se llama
-   `AppAlquilerVehiculo`, debería quedar:
+3. **Importar la base de datos**: abrí phpMyAdmin (`http://localhost/phpmyadmin`), entrá a la pestaña **Importar** y seleccioná el archivo `database/BD-topicos2.sql`. Esto crea la base `mycar_db` con sus tablas y datos de ejemplo.
 
-   ```
-   app.baseURL = 'http://localhost/AppAlquilerVehiculo/public/'
-   ```
+4. **Configurar el archivo `.env`**: si no existe, copiá `.env.example` a `.env` y revisá:
+   - URL base para WAMP/XAMPP:
+     ```ini
+     app.baseURL = 'http://localhost/AppAlquilerVehiculo/public/'
+     ```
+     *(Si usás `php spark serve`, usá `app.baseURL = 'http://localhost:8080/'`)*.
+   - Datos y puerto de conexión a la base de datos (`3306` para MySQL o `3307` para MariaDB en WAMP):
+     ```ini
+     database.default.hostname = localhost
+     database.default.database = mycar_db
+     database.default.username = root
+     database.default.password =
+     database.default.port = 3306
+     ```
 
-4. **Verificar los datos de conexión a la base** (también en `.env`,
-   ya configurados para XAMPP por defecto, normalmente no hace falta
-   tocarlos):
-
-   ```
-   database.default.hostname = localhost
-   database.default.database = mycar_db
-   database.default.username = root
-   database.default.password =
-   ```
-
-5. **Acceder a la aplicación** desde el navegador, en la URL que
-   configuraste en `app.baseURL` (ej: `'http://localhost:8080/public`).
+5. **Acceder a la aplicación** desde el navegador en `http://localhost/AppAlquilerVehiculo/public/`.
 
 ## Usuarios de prueba
 
-| Rol           | Usuario  | Contraseña  |
-|---------------|----------|-------------|
-| Administrador | `admin`  | `admin123`  |
-| Cliente       | `jperez` | `cliente123`|
+| Rol           | Usuario  | Contraseña   |
+|---------------|----------|--------------|
+| Administrador | `admin`  | `admin123`   |
+| Cliente       | `jperez` | `cliente123` |
 
-También se puede crear una cuenta de cliente nueva desde la pantalla de
-login, opción **"Registrate como cliente"**.
+También se puede crear una cuenta de cliente nueva desde la pantalla de login, opción **"Registrate como cliente"**.
 
 ## Funcionalidad implementada
 
-- **Login** con roles Administrador / Cliente, y **registro** de nuevos
-  clientes.
-- **Mostrar**:
-  - Listado de vehículos disponibles (ambos roles).
-  - Alquileres vigentes, con los datos del cliente (admin).
-  - Historial completo de alquileres (admin).
-  - Búsqueda de alquileres dado un vehículo → clientes que lo alquilaron.
-  - Búsqueda de alquileres dado un cliente → vehículos que alquiló.
-  - Mis reservas y alquileres (cliente).
-- **Alta**:
+- **Login y Registro** con roles Administrador / Cliente, protección CSRF y rate limiting contra fuerza bruta.
+- **Dashboard de métricas (Administrador)**:
+  - Tasa de ocupación de flota, ingresos totales y en curso, alquileres vigentes/vencidos y reservas pendientes.
+  - Distribución de estado de la flota y embudo de reservas.
+  - Top vehículos más alquilados, top clientes y tabla de próximas devoluciones.
+- **Mostrar y Consultas**:
+  - Catálogo de vehículos disponibles con buscador instantáneo (ambos roles).
+  - Alquileres vigentes con indicador de vencimiento, e historial completo (admin).
+  - Búsqueda de alquileres por vehículo y por cliente (admin).
+  - Mis reservas y alquileres, con cálculo de total estimado y cancelación de pendientes (cliente).
+- **Alta y Flujo de Reservas**:
   - Registrar un vehículo nuevo (admin).
-  - El cliente reserva un vehículo (fecha desde + cantidad de días); la
-    reserva queda **pendiente**.
-  - El administrador aprueba la reserva pendiente, lo que **registra el
-    alquiler** automáticamente y marca el vehículo como no disponible.
-- **Baja (lógica)**:
-  - Dar de baja un vehículo o un cliente (no se borran datos, se
-    conserva el historial; un cliente de baja no puede iniciar sesión).
-  - Registrar la devolución de un alquiler (el vehículo vuelve a estar
-    disponible).
-- **Modificación**:
-  - Editar los datos de un vehículo o de un cliente.
+  - Reservar un vehículo (cliente); evita reservas pendientes duplicadas para el mismo vehículo.
+  - Aprobar una reserva pendiente (admin): genera el alquiler, marca el vehículo como no disponible y rechaza automáticamente otras reservas pendientes en conflicto para ese vehículo.
+- **Baja (lógica) y Modificación**:
+  - Editar datos de vehículos o clientes.
+  - Dar de baja / reactivar vehículos o clientes (impide la baja si tienen un alquiler vigente).
+  - Registrar devolución de un alquiler (libera el vehículo).
 
 ## Estructura relevante
 
-```
+```text
 app/Controllers/   Auth, Home, Vehiculos, Clientes, Reservas, Alquileres
 app/Models/        UsuarioModel, ClienteModel, VehiculoModel, ReservaModel, AlquilerModel
-app/Filters/        AuthFilter, AdminFilter, ClienteFilter (control de acceso por rol)
-app/Views/          insider/ (layout + panel cliente), admin/, login/, vehiculos/, clientes/, reservas/, alquileres/
-database/           BD-topicos2.sql (script de creación + datos de ejemplo)
-public/assets/      CSS y JS propios (sin dependencias externas)
+app/Filters/       AuthFilter, AdminFilter, ClienteFilter (control de acceso por rol)
+app/Views/         insider/, admin/, login/, vehiculos/, clientes/, reservas/, alquileres/, errors/html/error_404.php
+database/          BD-topicos2.sql (script de creación + datos de ejemplo)
+public/assets/     style.css (Mobile-First) y main.js propios (sin dependencias externas)
 ```
 
-## Notas de diseño
+## Notas de diseño y seguridad
 
-- Las bajas son **lógicas** (columna `estado`), nunca se elimina un
-  registro físicamente, para conservar el historial de alquileres.
-- Las contraseñas se guardan con `password_hash` (bcrypt).
-- La interfaz usa una paleta oscura y minimalista (gris/negro), sin
-  imágenes externas ni librerías de JavaScript.
+- Diseño **Mobile-First** con paleta oscura **Obsidian + Electric Sky**, animaciones *Scroll Reveal* y página de error **404 personalizada**.
+- Bajas **lógicas** (columna `estado`) para conservar el historial de alquileres.
+- Contraseñas almacenadas con `password_hash` (bcrypt), regeneración de ID de sesión al autenticar, filtros globales `csrf`, `invalidchars` y `secureheaders`, y escape de salidas con `esc()`.
+
+## Autores
+
+- **Lucas Nahuel Aguirre**
+- **Rodriguez Alexis**

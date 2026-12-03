@@ -7,7 +7,10 @@
         <h1>Mis reservas</h1>
         <p class="text-muted" style="margin:.2rem 0 0 0;">Seguimiento de solicitudes enviadas y alquileres activos.</p>
     </div>
-    <a href="<?= site_url('vehiculos') ?>" class="btn btn-primary"><?= mc_icon('car') ?> Nueva reserva</a>
+    <div class="actions-row">
+        <a href="<?= site_url('vehiculos') ?>" class="btn btn-primary"><?= mc_icon('car') ?> Nueva reserva</a>
+        <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
+    </div>
 </div>
 
 <?php if (empty($reservas)): ?>

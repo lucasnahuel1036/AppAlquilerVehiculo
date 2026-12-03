@@ -1,84 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <title><?= lang('Errors.pageNotFound') ?></title>
-
-    <style>
-        div.logo {
-            height: 200px;
-            width: 155px;
-            display: inline-block;
-            opacity: 0.08;
-            position: absolute;
-            top: 2rem;
-            left: 50%;
-            margin-left: -73px;
-        }
-        body {
-            height: 100%;
-            background: #fafafa;
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            color: #777;
-            font-weight: 300;
-        }
-        h1 {
-            font-weight: lighter;
-            letter-spacing: normal;
-            font-size: 3rem;
-            margin-top: 0;
-            margin-bottom: 0;
-            color: #222;
-        }
-        .wrap {
-            max-width: 1024px;
-            margin: 5rem auto;
-            padding: 2rem;
-            background: #fff;
-            text-align: center;
-            border: 1px solid #efefef;
-            border-radius: 0.5rem;
-            position: relative;
-        }
-        pre {
-            white-space: normal;
-            margin-top: 1.5rem;
-        }
-        code {
-            background: #fafafa;
-            border: 1px solid #efefef;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            display: block;
-        }
-        p {
-            margin-top: 1.5rem;
-        }
-        .footer {
-            margin-top: 2rem;
-            border-top: 1px solid #efefef;
-            padding: 1em 2em 0 2em;
-            font-size: 85%;
-            color: #999;
-        }
-        a:active,
-        a:link,
-        a:visited {
-            color: #dd4814;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCar · Página no encontrada (404)</title>
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
 <body>
-    <div class="wrap">
-        <h1>404</h1>
+<div class="auth-page">
+    <div class="auth-card wide" style="text-align:center;">
+        <div class="auth-brand">
+            <span class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 17H3a1 1 0 0 1-1-1v-4.5l2.2-5A2 2 0 0 1 6 5.2h12a2 2 0 0 1 1.8 1.3l2.2 5V16a1 1 0 0 1-1 1h-2"/>
+                    <circle cx="7" cy="17" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                    <path d="M9 17h6"/>
+                </svg>
+            </span>
+            <span class="name">MyCar</span>
+        </div>
 
-        <p>
-            <?php if (ENVIRONMENT !== 'production') : ?>
-                <?= nl2br(esc($message)) ?>
-            <?php else : ?>
-                <?= lang('Errors.sorryCannotFind') ?>
-            <?php endif; ?>
+        <div style="font-size:4rem; font-weight:800; line-height:1; letter-spacing:-0.04em; color:var(--accent-hover); margin-bottom:.5rem;">
+            404
+        </div>
+
+        <h1 style="margin-bottom:.4rem;">Página no encontrada</h1>
+        <p class="subtitle" style="margin-bottom:1.25rem;">
+            La ruta que intentaste abrir no existe o fue movida.
         </p>
+
+        <?php if (ENVIRONMENT !== 'production' && ! empty($message)) : ?>
+            <div class="alert alert-error" style="text-align:left; cursor:default; font-size:.82rem; margin-bottom:1.35rem;">
+                <?= nl2br(esc($message)) ?>
+            </div>
+        <?php endif; ?>
+
+        <div class="form-actions" style="justify-content:center; margin-top:.5rem;">
+            <a href="<?= site_url('/') ?>" class="btn btn-primary">
+                Ir al inicio
+            </a>
+            <button type="button" class="btn" onclick="history.back()">
+                Volver atrás
+            </button>
+        </div>
     </div>
+</div>
 </body>
 </html>

@@ -7,12 +7,15 @@
         <h1>Vehículos disponibles</h1>
         <p class="text-muted" style="margin:.2rem 0 0 0;">Elegí el vehículo ideal y reservá tu fecha en segundos.</p>
     </div>
-    <?php if (! empty($vehiculos)): ?>
-        <div class="search-box">
-            <?= mc_icon('search') ?>
-            <input type="search" id="vehicleSearch" placeholder="Buscar por marca, modelo o motor...">
-        </div>
-    <?php endif; ?>
+    <div class="actions-row">
+        <?php if (! empty($vehiculos)): ?>
+            <div class="search-box">
+                <?= mc_icon('search') ?>
+                <input type="search" id="vehicleSearch" placeholder="Buscar por marca, modelo o motor...">
+            </div>
+        <?php endif; ?>
+        <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
+    </div>
 </div>
 
 <?php if (empty($vehiculos)): ?>

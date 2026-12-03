@@ -3,10 +3,12 @@
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1>Alquileres por cliente</h1>
+    <div>
+        <h1>Alquileres por cliente</h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Seleccioná un cliente para ver todos los vehículos que alquiló.</p>
+    </div>
+    <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
 </div>
-
-<p class="text-muted">Seleccioná un cliente para ver todos los vehículos que alquiló.</p>
 
 <div class="card">
     <form method="get" action="<?= site_url('admin/alquileres/por-cliente') ?>" class="form-inline">

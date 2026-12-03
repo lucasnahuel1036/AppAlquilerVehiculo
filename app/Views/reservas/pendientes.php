@@ -7,6 +7,7 @@
         <h1>Reservas pendientes</h1>
         <p class="text-muted" style="margin:.2rem 0 0 0;">Aprobá una reserva para registrarla como alquiler; las demás reservas pendientes de ese vehículo se rechazarán automáticamente.</p>
     </div>
+    <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
 </div>
 
 <?php if (empty($reservas)): ?>

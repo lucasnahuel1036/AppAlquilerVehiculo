@@ -3,10 +3,12 @@
 <?= $this->section('content') ?>
 
 <div class="section-header">
-    <h1>Clientes</h1>
+    <div>
+        <h1>Clientes</h1>
+        <p class="text-muted" style="margin:.2rem 0 0 0;">Los clientes se registran desde el login. Aquí podés modificar sus datos o darlos de baja.</p>
+    </div>
+    <a href="<?= site_url('home') ?>" class="btn btn-sm"><?= mc_icon('arrow-left') ?> Volver</a>
 </div>
-
-<p class="text-muted">Los clientes se registran ellos mismos desde la pantalla de inicio de sesión. Aquí podés modificar sus datos o darlos de baja.</p>
 
 <?php if (empty($clientes)): ?>
     <div class="card empty-state">Todavía no hay clientes registrados.</div>

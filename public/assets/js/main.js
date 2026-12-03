@@ -102,4 +102,27 @@ document.addEventListener('DOMContentLoaded', function () {
     actualizarTotal();
   }
 
+  // ── Scroll Reveal (aparición progresiva al scrollear) ────────────────────
+  var revealTargets = document.querySelectorAll('.stat-card, .dashboard-grid > .card, .vehicle-card, .menu-tile, main.content > .card');
+  if (revealTargets.length > 0 && 'IntersectionObserver' in window) {
+    revealTargets.forEach(function (el, index) {
+      el.classList.add('reveal');
+      var delay = Math.min((index % 6) * 55, 275);
+      el.style.transitionDelay = delay + 'ms';
+    });
+
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    revealTargets.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
 });
